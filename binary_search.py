@@ -21,14 +21,15 @@ def binary_search(num_list,num_to_find):
 
 def binary_search_recursive(num_list,num_to_find,start_idx,end_idx):
     if start_idx>end_idx:
-        return -1
+        return []
     mid_idx= (start_idx + end_idx)//2
     mid_num = num_list[mid_idx]
     if mid_idx>=len(num_list) or mid_idx<0:
-        return -1
+        return []
 
     if mid_num == num_to_find:
         return mid_idx
+
     if mid_num>num_to_find:
         end_idx=mid_idx-1
     else:
@@ -36,10 +37,30 @@ def binary_search_recursive(num_list,num_to_find,start_idx,end_idx):
 
     return binary_search_recursive(num_list,num_to_find,start_idx,end_idx)
 
+def number_of_occurences(num_list,num_to_find):
+    idx = binary_search_recursive(num_list,num_to_find,0,len(num_list)-1)
+
+    indeces=[idx]
+
+    i = idx-1
+    while i>=0:
+        if num_list[i]==num_to_find:
+            indeces.append(i)
+        else:
+            break
+        i=i-1
+    i=idx+1
+    while i<len(num_list):
+        if num_list[i]==num_to_find:
+            indeces.append(i)
+        else:
+            break
+        i=i+1
+    return sorted(indeces)
 if __name__ =='__main__':
-    numbers_list = [12, 15, 17, 19, 21, 24, 45, 67]
-    number_to_find = 1068
-    print("found Number using linear search and number is at :",linear_search(numbers_list,number_to_find))
-    print("found Number using binary search and number is at :",binary_search(numbers_list, number_to_find))
-    print("found Number using binary search recursive and number is at :", binary_search_recursive(numbers_list, number_to_find,0,len(numbers_list)-1))
+    numbers = [1, 4, 6, 9, 11, 15, 15, 15, 17, 21, 34, 34, 56]
+    number_to_find = 15
+    print("found Number using linear search and number is at :",linear_search(numbers,number_to_find))
+    print("found Number using binary search and number is at :",binary_search(numbers, number_to_find))
+    print("found Number using binary search recursive and number is at :", number_of_occurences(numbers, number_to_find))
 
