@@ -1,27 +1,26 @@
 class AdultException(Exception):
-    def __init__(self,msg):
-        self.msg=msg
-    def handle(self):
-        print(self.msg)
+    pass
 
 
 class Person:
     def __init__(self,name,age):
         self.name =name
         self.age=age
-    def handle(self):
-        print(self.msg)
+
     def get_minor_age(self):
+        if int(self.age)>=18:
+            raise AdultException
+        else:
+            return self.age
+    def display(self):
         try:
-            if self.age<18:
-                print("He is minor")
-            else:
-                raise AdultException('He is an adult')
-        except AdultException as e:
-            e.handle()
+            print(f"age --> {self.get_minor_age()}")
+        except AdultException:
+            print("Person is adult")
         finally:
-            print("This is finally block")
+            print(f"name--> {self.name}")
 
 
 p = Person("Lavnaya",28)
-p.get_minor_age()
+p.display()
+Person("Bhavin", 17).display()
